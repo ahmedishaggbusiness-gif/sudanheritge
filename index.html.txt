@@ -1,0 +1,965 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إرث | بوابة التراث السوداني المعاصر</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        heritage: {
+                            dark: '#141210',      // أسود فحمي دافئ
+                            sand: '#F4EFEA',      // رملي ناعم
+                            gold: '#D4AF37',      // ذهبي ملكي
+                            terracotta: '#C05C3E',// فخاري برتقالي
+                            teal: '#1A5F60'       // أزرق نيلي مخضر
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* أنماط مخصصة للنقوش النوبية والجماليات البصرية */
+        .nubian-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.15) 1px, transparent 0),
+                              radial-gradient(rgba(212, 175, 55, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        .glass-panel {
+            background: rgba(20, 18, 16, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        /* تأثيرات الانتقال السلس */
+        .transition-all-300 {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141210;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-heritage-dark text-heritage-sand font-sans overflow-x-hidden selection:bg-heritage-gold selection:text-heritage-dark">
+
+    <!-- قائمة الملاحة العلوية العصرية -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-panel border-b border-heritage-gold/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- الشعار -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border-2 border-heritage-gold flex items-center justify-center bg-heritage-dark text-heritage-gold font-bold font-serif text-xl group-hover:bg-heritage-gold group-hover:text-heritage-dark transition-all duration-300">
+                    إ
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-wider text-heritage-gold font-serif">إرث</span>
+                    <span class="text-xs text-stone-400 -mt-1">التراث السوداني بمعايير العصر</span>
+                </div>
+            </a>
+
+            <!-- الروابط للشاشات الكبيرة -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                <a href="#hero" class="hover:text-heritage-gold transition-colors duration-200">الرئيسية</a>
+                <a href="#gallery" class="hover:text-heritage-gold transition-colors duration-200">المعرض التفاعلي</a>
+                <a href="#tambour" class="hover:text-heritage-gold transition-colors duration-200">عزف الطنبور</a>
+                <a href="#quiz" class="hover:text-heritage-gold transition-colors duration-200">تحدي الأمثال</a>
+                <a href="#ai-guide" class="hover:text-heritage-gold transition-colors duration-200">المرشد الذكي</a>
+            </div>
+
+            <!-- زر التواصل السريع -->
+            <div class="hidden md:block">
+                <a href="#ai-guide" class="px-5 py-2.5 bg-heritage-gold text-heritage-dark font-bold rounded-lg hover:bg-white hover:text-heritage-dark transition-all-300 shadow-lg shadow-heritage-gold/10 text-sm">
+                    اسأل خبير التراث
+                </a>
+            </div>
+
+            <!-- زر القائمة للهاتف -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-heritage-gold text-2xl focus:outline-none">
+                <i id="menu-icon" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- القائمة المنسدلة للهاتف -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-heritage-gold/10 px-6 py-6 flex flex-col gap-4 animate-fadeIn">
+            <a href="#hero" onclick="toggleMobileMenu()" class="text-lg py-2 border-b border-stone-800 hover:text-heritage-gold">الرئيسية</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="text-lg py-2 border-b border-stone-800 hover:text-heritage-gold">المعرض التفاعلي</a>
+            <a href="#tambour" onclick="toggleMobileMenu()" class="text-lg py-2 border-b border-stone-800 hover:text-heritage-gold">عزف الطنبور</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" class="text-lg py-2 border-b border-stone-800 hover:text-heritage-gold">تحدي الأمثال</a>
+            <a href="#ai-guide" onclick="toggleMobileMenu()" class="text-lg py-2 border-b border-stone-800 hover:text-heritage-gold">المرشد الذكي</a>
+            <a href="#ai-guide" onclick="toggleMobileMenu()" class="mt-2 text-center py-3 bg-heritage-gold text-heritage-dark font-bold rounded-lg">اسأل خبير التراث</a>
+        </div>
+    </nav>
+
+    <!-- واجهة البطل (Hero Section) -->
+    <header id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 nubian-pattern">
+        <!-- طبقة التدرج اللوني الخلفي -->
+        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark via-heritage-dark/80 to-transparent z-10"></div>
+        
+        <!-- عنصر الخلفية الجمالي الفخم -->
+        <div class="absolute w-[500px] h-[500px] rounded-full bg-heritage-gold/5 blur-[120px] top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute w-[400px] h-[400px] rounded-full bg-heritage-teal/10 blur-[100px] bottom-1/4 right-1/4"></div>
+
+        <div class="relative z-20 max-w-5xl mx-auto px-6 text-center mt-8">
+            <span class="inline-block px-4 py-1.5 rounded-full border border-heritage-gold/40 text-heritage-gold bg-heritage-gold/10 text-xs uppercase tracking-widest font-bold mb-6 animate-pulse">
+                أصالة المَاضِي برُؤية العَصْر
+            </span>
+            
+            <h1 class="text-5xl md:text-8xl font-black font-serif text-transparent bg-clip-text bg-gradient-to-r from-heritage-sand via-white to-heritage-gold leading-tight md:leading-snug mb-8">
+                تاريخ يَنبض بالحيَاة
+            </h1>
+            
+            <p class="text-base md:text-xl text-stone-300 max-w-2xl mx-auto leading-relaxed mb-10 font-light">
+                مرحباً بكم في منصة <span class="text-heritage-gold font-bold">إرث</span> التفاعلية. نأخذكم في رحلة بصرية وصوتية معاصرة لاستكشاف روائع الحضارة الكوشية، الإيقاعات الخماسية، ونقوش الهوية السودانية المتفردة.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <a href="#gallery" class="w-full sm:w-auto px-8 py-4 bg-heritage-gold text-heritage-dark font-extrabold rounded-xl hover:bg-white hover:scale-105 transition-all duration-300 shadow-xl shadow-heritage-gold/15">
+                    ابدأ جولة الاستكشاف <i class="fa-solid fa-arrow-left mr-2"></i>
+                </a>
+                <a href="#tambour" class="w-full sm:w-auto px-8 py-4 bg-transparent text-heritage-sand border-2 border-heritage-sand/20 font-bold rounded-xl hover:bg-heritage-sand/5 hover:border-heritage-gold transition-all duration-300">
+                    اعزف الطنبور الآن <i class="fa-solid fa-music mr-2"></i>
+                </a>
+            </div>
+
+            <!-- مؤشرات الأرقام الثقافية السريعة -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-10 border-t border-heritage-sand/10 max-w-4xl mx-auto text-right md:text-center">
+                <div>
+                    <div class="text-3xl md:text-4xl font-black text-heritage-gold font-serif">200+</div>
+                    <div class="text-xs md:text-sm text-stone-400 mt-1">هرم أثري في البجراوية</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-black text-heritage-gold font-serif">5000+</div>
+                    <div class="text-xs md:text-sm text-stone-400 mt-1">عام من التاريخ العريق</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-black text-heritage-gold font-serif">5</div>
+                    <div class="text-xs md:text-sm text-stone-400 mt-1">نغمات أساسية في السلم الخماسي</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-4xl font-black text-heritage-gold font-serif">100+</div>
+                    <div class="text-xs md:text-sm text-stone-400 mt-1">لهجة وثقافة محلية منسجمة</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المعرض التفاعلي العصرى (Interactive Gallery) -->
+    <section id="gallery" class="py-24 bg-stone-950 relative border-t border-heritage-gold/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <span class="text-heritage-gold font-bold tracking-widest text-sm uppercase">أركان الحضارة</span>
+                    <h2 class="text-3xl md:text-5xl font-black font-serif mt-2">معرض المقتنيات الرقمي</h2>
+                </div>
+                <!-- أزرار تصفية المعرض التفاعلية -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0 bg-heritage-dark p-1.5 rounded-xl border border-heritage-gold/15">
+                    <button onclick="filterGallery('all')" id="tab-all" class="filter-tab px-5 py-2.5 rounded-lg text-sm font-semibold bg-heritage-gold text-heritage-dark transition-all duration-300">الكل</button>
+                    <button onclick="filterGallery('fashion')" id="tab-fashion" class="filter-tab px-5 py-2.5 rounded-lg text-sm font-semibold text-stone-400 hover:text-white transition-all duration-300">الأزياء والنقوش</button>
+                    <button onclick="filterGallery('music')" id="tab-music" class="filter-tab px-5 py-2.5 rounded-lg text-sm font-semibold text-stone-400 hover:text-white transition-all duration-300">الآلات والأهازيج</button>
+                    <button onclick="filterGallery('monuments')" id="tab-monuments" class="filter-tab px-5 py-2.5 rounded-lg text-sm font-semibold text-stone-400 hover:text-white transition-all duration-300">العمارة والآثار</button>
+                </div>
+            </div>
+
+            <!-- شبكة المعرض -->
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- كارد 1: الثوب السوداني (الأزياء) -->
+                <div class="gallery-item show fashion group relative overflow-hidden rounded-2xl border border-heritage-gold/10 bg-heritage-dark transition-all duration-500 hover:-translate-y-2 hover:border-heritage-gold/30">
+                    <div class="h-80 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark to-transparent z-10 opacity-60"></div>
+                        <div class="w-full h-full bg-stone-900 flex items-center justify-center p-8 transition-transform duration-700 group-hover:scale-110">
+                            <!-- تمثيل رسم فني بدلاً من صورة خارجية لضمان عملها دوماً -->
+                            <svg class="w-40 h-40 text-heritage-gold/30" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 15c-15 0-25 10-25 25v30h50V40c0-15-10-25-25-25zm0 10c8 0 15 7 15 15H35c0-8 7-15 15-15z"/>
+                                <path d="M20 75h60v10H20z" fill="currentColor" class="text-heritage-terracotta"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 right-4 z-20 bg-heritage-terracotta text-white px-3 py-1 rounded-md text-xs font-bold">زي تقليدي</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-serif text-heritage-gold mb-2">الثوب السوداني (الرسالي)</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">أيقونة من الأناقة والوقار ترتديها المرأة السودانية. يروي بتصاميمه ونقوشه قصصاً اجتماعية وسياسية ممتدة لقرون عريقة.</p>
+                        <button onclick="openDetailsModal('الثوب السوداني', 'الثوب السوداني يمثل الهوية البصرية للمرأة السودانية. يُصنع من خامات متعددة كالقطن السويسري والحرير، ويتميز بألوانه الزاهية ونقوشه التي تتغير مسمياتها وصيحاتها مع الأحداث السياسية والاجتماعية في البلاد.')" class="mt-4 text-sm font-bold text-heritage-gold hover:text-white flex items-center gap-1 transition-colors">
+                            اقرأ المزيد <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- كارد 2: العنقريب (الأثاث والتقاليد) -->
+                <div class="gallery-item show fashion group relative overflow-hidden rounded-2xl border border-heritage-gold/10 bg-heritage-dark transition-all duration-500 hover:-translate-y-2 hover:border-heritage-gold/30">
+                    <div class="h-80 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark to-transparent z-10 opacity-60"></div>
+                        <div class="w-full h-full bg-stone-900 flex items-center justify-center p-8 transition-transform duration-700 group-hover:scale-110">
+                            <svg class="w-40 h-40 text-heritage-gold/30" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M10 45h80v10H10zm5 10v20h5V55zm70 0v20h5V55z" />
+                                <rect x="20" y="35" width="60" height="10" rx="2" fill="currentColor" class="text-heritage-gold"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 right-4 z-20 bg-heritage-teal text-white px-3 py-1 rounded-md text-xs font-bold">أثاث تراثي</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-serif text-heritage-gold mb-2">العنقريب السوداني</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">سرير تقليدي مصنوع يدوياً من الخشب ومنسوج بحبال السعف أو الجلد. رفيق السودانيين في الأفراح، الأتراح، والراحة اليومية.</p>
+                        <button onclick="openDetailsModal('العنقريب', 'العنقريب هو السرير التقليدي الأشهر في السودان، يتميز بهيكله الخشبي المتين المنسوج بحبال الدوم أو الجلد الطبيعي. يلعب دوراً محورياً في طقوس الزواج (الجرتق) ومجالس العزاء والضيافة، مما يجعله رمزاً حياً للترابط الاجتماعي.')" class="mt-4 text-sm font-bold text-heritage-gold hover:text-white flex items-center gap-1 transition-colors">
+                            اقرأ المزيد <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- كارد 3: الطنبور (موسيقى) -->
+                <div class="gallery-item show music group relative overflow-hidden rounded-2xl border border-heritage-gold/10 bg-heritage-dark transition-all duration-500 hover:-translate-y-2 hover:border-heritage-gold/30">
+                    <div class="h-80 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark to-transparent z-10 opacity-60"></div>
+                        <div class="w-full h-full bg-stone-900 flex items-center justify-center p-8 transition-transform duration-700 group-hover:scale-110">
+                            <svg class="w-40 h-40 text-heritage-gold/30" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="50" cy="65" r="20" fill="currentColor" class="text-heritage-terracotta"/>
+                                <path d="M45 45h10v-30H45zm-15 0h40v5H30z"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 right-4 z-20 bg-amber-600 text-white px-3 py-1 rounded-md text-xs font-bold">آلات شعبية</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-serif text-heritage-gold mb-2">آلة الطنبور (الربابة)</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">أقدم آلة وترية سودانية ترافق الغناء في شمال وشرق وغرب السودان، تجسد السلم الموسيقي الخماسي الذي يلامس الوجدان.</p>
+                        <button onclick="openDetailsModal('الطنبور', 'آلة الطنبور (أو الربابة الشعبية) تعتبر رمزاً للموسيقى السودانية التقليدية. تتألف من صندوق رنان مغطى بجلد الماشية وخمسة أوتار تصدر النغمات الخماسية الساحرة. تُستخدم بكثرة في طقوس الفرح وأهازيج الحصاد.')" class="mt-4 text-sm font-bold text-heritage-gold hover:text-white flex items-center gap-1 transition-colors">
+                            اقرأ المزيد <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- كارد 4: أهرامات البجراوية (الآثار) -->
+                <div class="gallery-item show monuments group relative overflow-hidden rounded-2xl border border-heritage-gold/10 bg-heritage-dark transition-all duration-500 hover:-translate-y-2 hover:border-heritage-gold/30">
+                    <div class="h-80 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark to-transparent z-10 opacity-60"></div>
+                        <div class="w-full h-full bg-stone-900 flex items-center justify-center p-8 transition-transform duration-700 group-hover:scale-110">
+                            <svg class="w-40 h-40 text-heritage-gold/30" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 15L15 80h70L50 15zm-15 55l15-30 15 30H35z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 right-4 z-20 bg-yellow-600 text-white px-3 py-1 rounded-md text-xs font-bold">تراث أثري</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-serif text-heritage-gold mb-2">أهرامات البجراوية (مروي)</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">شواهد صخرية مهيبة تعود للمملكة المروية القديمة. تضم السودان أكبر عدد من الأهرامات في العالم تشهد على عمق وقدم حضارته.</p>
+                        <button onclick="openDetailsModal('أهرامات البجراوية', 'أهرامات مروي أو البجراوية هي مدافن الملوك والملكات (الكنداكات) في الحضارة الكوشية القديمة. تتميز بزواياها الحادة وبنائها الرملي الأحمر الفريد، وتصنف كأحد أهم مواقع التراث العالمي التابعة لليونسكو.')" class="mt-4 text-sm font-bold text-heritage-gold hover:text-white flex items-center gap-1 transition-colors">
+                            اقرأ المزيد <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- كارد 5: الجبنة (القهوة السودانية) -->
+                <div class="gallery-item show fashion group relative overflow-hidden rounded-2xl border border-heritage-gold/10 bg-heritage-dark transition-all duration-500 hover:-translate-y-2 hover:border-heritage-gold/30">
+                    <div class="h-80 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark to-transparent z-10 opacity-60"></div>
+                        <div class="w-full h-full bg-stone-900 flex items-center justify-center p-8 transition-transform duration-700 group-hover:scale-110">
+                            <svg class="w-40 h-40 text-heritage-gold/30" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M50 30c-10 0-15 8-15 15h30c0-7-5-15-15-15zm-20 20c0 15 8 20 20 20s20-5 20-20H30z" fill="currentColor"/>
+                                <path d="M45 75h10v10H45z" fill="currentColor" class="text-heritage-gold"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 right-4 z-20 bg-orange-700 text-white px-3 py-1 rounded-md text-xs font-bold">كرم الضيافة</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-serif text-heritage-gold mb-2">طقوس الجبنة السودانية</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">القهوة التقليدية التي تعد في وعاء فخاري مميز وتُبخر بالمسك واللبان، لتتحول جلسة إعدادها لملتقى ثقافي واجتماعي غني بالألفة.</p>
+                        <button onclick="openDetailsModal('الجبنة السودانية', 'الجبنة هي القهوة السودانية التقليدية، تُعد في وعاء فخاري مخصص ذو عنق طويل يُسمى قلاية. يرافق إعدادها طقوس دقيقة تبدأ بتحميص البن على الفحم، وطحنه مع التوابل كالحبهان والجنزبيل، وتبخير المجلس بالبخور السوداني الفاخر.')" class="mt-4 text-sm font-bold text-heritage-gold hover:text-white flex items-center gap-1 transition-colors">
+                            اقرأ المزيد <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- كارد 6: الدلوكة (موسيقى شعبية) -->
+                <div class="gallery-item show music group relative overflow-hidden rounded-2xl border border-heritage-gold/10 bg-heritage-dark transition-all duration-500 hover:-translate-y-2 hover:border-heritage-gold/30">
+                    <div class="h-80 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-heritage-dark to-transparent z-10 opacity-60"></div>
+                        <div class="w-full h-full bg-stone-900 flex items-center justify-center p-8 transition-transform duration-700 group-hover:scale-110">
+                            <svg class="w-40 h-40 text-heritage-gold/30" viewBox="0 0 100 100" fill="currentColor">
+                                <path d="M30 30h40v10H30zm5 15l5 30h10l5-30z" fill="currentColor" class="text-heritage-teal"/>
+                            </svg>
+                        </div>
+                        <span class="absolute top-4 right-4 z-20 bg-teal-700 text-white px-3 py-1 rounded-md text-xs font-bold">إيقاع شعبي</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold font-serif text-heritage-gold mb-2">الدلوكة والمنقور</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed">آلة إيقاعية فخارية مكسوة بالجلد تصدح بالحماس في أعراس ومناسبات السودان السعيدة، محفزة على رقصة الصقرية الفاتنة.</p>
+                        <button onclick="openDetailsModal('الدلوكة والمنقور', 'الدلوكة هي الطبل الشعبي الأبرز المصنوع من الطين الفخاري والجلد المشدود بأسلوب هندسي دقيق. تستخدم في غناء الحماسة وأغاني البنات التراثية، وتعتبر قلب الإيقاع النابض في الأفراح والاحتفالات السودانية.')" class="mt-4 text-sm font-bold text-heritage-gold hover:text-white flex items-center gap-1 transition-colors">
+                            اقرأ المزيد <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تجربة آلة الطنبور الافتراضية التفاعلية -->
+    <section id="tambour" class="py-24 bg-heritage-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full text-heritage-gold" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <line x1="0" y1="10" x2="100" y2="90" stroke="currentColor" stroke-width="0.1"/>
+                <line x1="0" y1="30" x2="100" y2="70" stroke="currentColor" stroke-width="0.1"/>
+                <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" stroke-width="0.1"/>
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-heritage-gold font-bold tracking-widest text-sm uppercase">تفاعل مع النغم</span>
+                <h2 class="text-4xl md:text-5xl font-black font-serif mt-2">عازف الطنبور الافتراضي</h2>
+                <p class="text-stone-400 mt-4 max-w-xl mx-auto">
+                    اختبر روعة السلم الخماسي الموسيقي. اضغط أو مرر إصبعك فوق الأوتار الخمسة لتعزف إيقاعاً نوبياً أو غربياً أصيلاً.
+                </p>
+            </div>
+
+            <!-- الآلة التفاعلية -->
+            <div class="glass-panel rounded-3xl p-8 max-w-2xl mx-auto border border-heritage-gold/20 shadow-2xl">
+                <!-- الجزء العلوي المحاكي لرأس الطنبور -->
+                <div class="flex justify-around items-center mb-10 pb-6 border-b border-heritage-gold/15">
+                    <span class="text-xs bg-heritage-gold/10 text-heritage-gold px-3 py-1 rounded-full border border-heritage-gold/25">أوتار معدنية</span>
+                    <h3 class="text-lg font-bold font-serif text-heritage-gold">خمسة أوتار خماسية</h3>
+                    <button onclick="testSound()" class="text-xs text-stone-400 hover:text-heritage-gold transition-colors flex items-center gap-1">
+                        <i class="fa-solid fa-volume-high"></i> اختبار الصوت
+                    </button>
+                </div>
+
+                <!-- أوتار الطنبور المرئية -->
+                <div class="flex justify-between items-center h-80 px-8 relative">
+                    <!-- خطوط الأوتار التفاعلية الخلفية -->
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-1/2 bg-stone-900/40 border border-stone-800 rounded-xl pointer-events-none"></div>
+                    
+                    <!-- الأوتار الخمسة -->
+                    <!-- وتر 1 -->
+                    <div onclick="playTambourString(293.66, this)" class="tambour-string group flex flex-col items-center justify-between h-full w-12 cursor-pointer select-none">
+                        <div class="w-1 h-3 bg-heritage-gold rounded-full"></div>
+                        <div class="w-[3px] h-4/5 bg-gradient-to-b from-stone-400 via-white to-stone-400 rounded-full group-hover:scale-x-150 transition-all duration-75 shadow-lg group-active:animate-ping"></div>
+                        <span class="text-xs text-stone-400 group-hover:text-heritage-gold font-bold transition-colors">دو (C)</span>
+                    </div>
+                    <!-- وتر 2 -->
+                    <div onclick="playTambourString(349.23, this)" class="tambour-string group flex flex-col items-center justify-between h-full w-12 cursor-pointer select-none">
+                        <div class="w-1 h-3 bg-heritage-gold rounded-full"></div>
+                        <div class="w-[4px] h-4/5 bg-gradient-to-b from-stone-400 via-white to-stone-400 rounded-full group-hover:scale-x-150 transition-all duration-75 shadow-lg group-active:animate-ping"></div>
+                        <span class="text-xs text-stone-400 group-hover:text-heritage-gold font-bold transition-colors">ري (D)</span>
+                    </div>
+                    <!-- وتر 3 -->
+                    <div onclick="playTambourString(392.00, this)" class="tambour-string group flex flex-col items-center justify-between h-full w-12 cursor-pointer select-none">
+                        <div class="w-1 h-3 bg-heritage-gold rounded-full"></div>
+                        <div class="w-[4.5px] h-4/5 bg-gradient-to-b from-stone-400 via-white to-stone-400 rounded-full group-hover:scale-x-150 transition-all duration-75 shadow-lg group-active:animate-ping"></div>
+                        <span class="text-xs text-stone-400 group-hover:text-heritage-gold font-bold transition-colors">مي (E)</span>
+                    </div>
+                    <!-- وتر 4 -->
+                    <div onclick="playTambourString(440.00, this)" class="tambour-string group flex flex-col items-center justify-between h-full w-12 cursor-pointer select-none">
+                        <div class="w-1 h-3 bg-heritage-gold rounded-full"></div>
+                        <div class="w-[5px] h-4/5 bg-gradient-to-b from-stone-400 via-white to-stone-400 rounded-full group-hover:scale-x-150 transition-all duration-75 shadow-lg group-active:animate-ping"></div>
+                        <span class="text-xs text-stone-400 group-hover:text-heritage-gold font-bold transition-colors">صول (G)</span>
+                    </div>
+                    <!-- وتر 5 -->
+                    <div onclick="playTambourString(523.25, this)" class="tambour-string group flex flex-col items-center justify-between h-full w-12 cursor-pointer select-none">
+                        <div class="w-1 h-3 bg-heritage-gold rounded-full"></div>
+                        <div class="w-[6.5px] h-4/5 bg-gradient-to-b from-stone-400 via-white to-stone-400 rounded-full group-hover:scale-x-150 transition-all duration-75 shadow-lg group-active:animate-ping"></div>
+                        <span class="text-xs text-stone-400 group-hover:text-heritage-gold font-bold transition-colors">لا (A)</span>
+                    </div>
+                </div>
+
+                <!-- توجيه للمستخدم -->
+                <div class="mt-8 text-center bg-stone-900/50 p-4 rounded-xl border border-stone-800">
+                    <p class="text-xs text-stone-400">
+                        <i class="fa-solid fa-circle-info text-heritage-gold ml-1"></i> تلميح: انقر على الأوتار بالتتابع لتوليد إيقاع خماسي سوداني دافئ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- لعبة تحدي الأمثال السودانية التفاعلية -->
+    <section id="quiz" class="py-24 bg-stone-950 relative border-t border-heritage-gold/10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-heritage-gold font-bold tracking-widest text-sm uppercase">اختبر معلوماتك</span>
+                <h2 class="text-3xl md:text-5xl font-black font-serif mt-2">تحدي الأمثال السودانية</h2>
+                <p class="text-stone-400 mt-4">أكمل المثل الشعبي السوداني لاكتشاف روعة الحكمة والذكاء الشعبي.</p>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-8 border border-heritage-gold/20 shadow-xl">
+                <!-- شريط التقدم والنتيجة -->
+                <div class="flex justify-between items-center mb-8 pb-4 border-b border-stone-800">
+                    <span class="text-sm text-stone-400">المثال <span id="quiz-current-num" class="text-heritage-gold font-bold">1</span> من <span id="quiz-total-num" class="font-bold">3</span></span>
+                    <span class="text-sm font-bold text-heritage-teal bg-heritage-teal/10 px-3 py-1 rounded-full" id="quiz-score">النقاط: 0</span>
+                </div>
+
+                <!-- نص المثل ومحله -->
+                <div class="bg-stone-900/80 p-8 rounded-xl text-center mb-8 border border-stone-800">
+                    <p class="text-lg text-stone-400 font-light mb-4">أكمل المثل التالي:</p>
+                    <p id="quiz-question-text" class="text-2xl md:text-3xl font-bold font-serif text-heritage-sand">"الخيل تجقلب، والشكر لـ ........"</p>
+                </div>
+
+                <!-- الخيارات التفاعلية -->
+                <div id="quiz-options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- خيارات مولدة بواسطة السكريبت -->
+                </div>
+
+                <!-- رسالة النتيجة المؤقتة -->
+                <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-xl text-center font-bold"></div>
+
+                <!-- زر التقدم -->
+                <div class="flex justify-end mt-6">
+                    <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="hidden px-6 py-3 bg-heritage-gold text-heritage-dark font-extrabold rounded-xl hover:bg-white transition-all duration-300">
+                        المثل التالي <i class="fa-solid fa-chevron-left mr-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ركن مرشد التراث الذكي بالذكاء الاصطناعي (AI Guide Section) -->
+    <section id="ai-guide" class="py-24 bg-heritage-dark relative border-t border-heritage-gold/10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-heritage-gold font-bold tracking-widest text-sm uppercase">مرشدك الذكي الذاتي</span>
+                <h2 class="text-3xl md:text-5xl font-black font-serif mt-2">اسأل خبير التراث السوداني</h2>
+                <p class="text-stone-400 mt-4">اسأل الذكاء الاصطناعي عن تفاصيل الحضارة المروية، الطقوس الشعبية، أو أي جزء من تراثنا وسيجيبك على الفور.</p>
+            </div>
+
+            <!-- لوحة المحادثة -->
+            <div class="glass-panel rounded-2xl overflow-hidden border border-heritage-gold/20 shadow-2xl flex flex-col h-[500px]">
+                <!-- ترويسة المحادثة -->
+                <div class="bg-heritage-gold/10 p-5 border-b border-heritage-gold/20 flex items-center gap-4 justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-heritage-gold flex items-center justify-center text-heritage-dark font-bold text-xl">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-heritage-gold text-sm md:text-base">مرشد التراث الذكي</h3>
+                            <span class="text-xs text-green-500 flex items-center gap-1">● متصل الآن ومستعد لإجابتك</span>
+                        </div>
+                    </div>
+                    <!-- تلميح مدمج -->
+                    <span class="text-xs text-stone-400 bg-stone-900/60 px-3 py-1 rounded-full hidden md:inline-block">مدعوم بـ Gemini 2.5 Flash</span>
+                </div>
+
+                <!-- منطقة الرسائل -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-4 text-sm md:text-base">
+                    <!-- رسالة الترحيب الأولى -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-heritage-gold flex items-center justify-center text-heritage-dark text-xs flex-shrink-0">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bg-stone-900 text-heritage-sand p-4 rounded-2xl rounded-tr-none max-w-[80%] border border-stone-800">
+                            مرحباً بك يا ضيفنا العزيز! أنا مرشدك الذكي في رحاب التراث السوداني الأصيل. يمكنك سؤالي عن أي شيء يدور ببالك؛ كالأزياء التراثية، أسرار المطبخ السوداني، الآثار الكوشية، أو تاريخ الموسيقى. سأجيبك بكل سرور وشغف! 😊
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حقل الإدخال -->
+                <div class="p-4 bg-stone-950 border-t border-heritage-gold/15 flex gap-3">
+                    <input type="text" id="chat-input" onkeypress="handleChatKeypress(event)" placeholder="مثال: حدثني عن طقس الجرتق في الزواج السوداني..." class="flex-1 bg-stone-900 text-heritage-sand placeholder-stone-500 rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-heritage-gold border border-stone-800 text-sm">
+                    <button onclick="sendChatMessage()" id="chat-send-btn" class="bg-heritage-gold text-heritage-dark font-bold px-6 rounded-xl hover:bg-white transition-colors duration-200 flex items-center justify-center gap-2">
+                        <span>إرسال</span> <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر الختامي الفخم -->
+    <footer class="bg-stone-950 text-stone-400 py-16 border-t border-heritage-gold/15 text-sm">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+            <!-- الهوية والشعار -->
+            <div>
+                <a href="#" class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full border-2 border-heritage-gold flex items-center justify-center bg-heritage-dark text-heritage-gold font-bold font-serif text-xl">
+                        إ
+                    </div>
+                    <span class="text-xl font-black tracking-wider text-heritage-gold font-serif">إرث</span>
+                </a>
+                <p class="leading-relaxed text-stone-400">
+                    منصة رقمية رائدة متخصصة في عرض، توثيق، وتحليل التراث والآثار والثقافة السودانية بلمسة عصرية مبتكرة تناسب تطلعات الأجيال الصاعدة والمهتمين بالثقافات العالمية.
+                </p>
+            </div>
+
+            <!-- الروابط السريعة -->
+            <div>
+                <h3 class="text-white font-bold text-base mb-6 border-r-4 border-heritage-gold pr-3">روابط تهمك</h3>
+                <ul class="space-y-3">
+                    <li><a href="#hero" class="hover:text-heritage-gold transition-colors duration-200">الرئيسية للبوابة</a></li>
+                    <li><a href="#gallery" class="hover:text-heritage-gold transition-colors duration-200">المعرض التفاعلي</a></li>
+                    <li><a href="#tambour" class="hover:text-heritage-gold transition-colors duration-200">آلة الطنبور الافتراضية</a></li>
+                    <li><a href="#quiz" class="hover:text-heritage-gold transition-colors duration-200">تحدي الأمثال السودانية</a></li>
+                    <li><a href="#ai-guide" class="hover:text-heritage-gold transition-colors duration-200">المرشد الثقافي بالذكاء الاصطناعي</a></li>
+                </ul>
+            </div>
+
+            <!-- التواصل والدعم -->
+            <div>
+                <h3 class="text-white font-bold text-base mb-6 border-r-4 border-heritage-gold pr-3">تواصل معنا</h3>
+                <p class="leading-relaxed mb-4 text-stone-400">للاستفسارات التراثية أو طلبات العروض والمساهمات الرقمية في المنصة:</p>
+                <div class="flex items-center gap-3 text-heritage-gold">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>heritage@erth.sd</span>
+                </div>
+                <!-- أيقونات التواصل الاجتماعي -->
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-stone-900 flex items-center justify-center hover:bg-heritage-gold hover:text-heritage-dark transition-colors duration-200"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-stone-900 flex items-center justify-center hover:bg-heritage-gold hover:text-heritage-dark transition-colors duration-200"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-stone-900 flex items-center justify-center hover:bg-heritage-gold hover:text-heritage-dark transition-colors duration-200"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-stone-900 pt-8 text-center text-xs text-stone-500 px-6">
+            <p>جميع الحقوق محفوظة © ٢٠٢٦ منصة إرث للتراث السوداني. صُمم بكل فخر للاحتفاء بالتاريخ والحضارة السودانية.</p>
+        </div>
+    </footer>
+
+    <!-- مودال تفاصيل الكروت التفاعلية (Details Modal) -->
+    <div id="details-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-heritage-dark/95 backdrop-blur-md">
+        <div class="glass-panel max-w-xl w-full rounded-2xl overflow-hidden shadow-2xl p-6 relative">
+            <button onclick="closeDetailsModal()" class="absolute top-4 right-4 text-stone-400 hover:text-heritage-gold text-xl focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="modal-title" class="text-2xl font-bold font-serif text-heritage-gold mb-4 mt-2">عنوان العنصر</h3>
+            <p id="modal-description" class="text-stone-300 leading-relaxed mb-6">التفاصيل الممتدة والعميقة حول العنصر التراثي الذي تم اختياره من قبل الزائر.</p>
+            <div class="flex justify-end">
+                <button onclick="closeDetailsModal()" class="px-5 py-2.5 bg-stone-900 border border-stone-800 text-stone-300 hover:text-white rounded-lg transition-colors">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال التنبيهات المخصص (Custom Notification) -->
+    <div id="custom-alert" class="hidden fixed top-24 right-6 z-50 bg-heritage-teal text-white px-6 py-4 rounded-xl shadow-2xl border border-heritage-teal/45 max-w-sm flex items-center gap-3 animate-slideIn">
+        <i class="fa-solid fa-bell text-heritage-gold text-lg"></i>
+        <p id="alert-message" class="text-sm font-semibold">رسالة التنبيه المخصصة</p>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // 1. منطق الملاحة وقائمة الهاتف
+        // ----------------------------------------------------
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fa-solid fa-xmark';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        // تأثير الملاحة عند التمرير
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'shadow-2xl');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2', 'shadow-2xl');
+            }
+        });
+
+
+        // ----------------------------------------------------
+        // 2. تصفية كروت المعرض التفاعلية
+        // ----------------------------------------------------
+        function filterGallery(category) {
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.classList.remove('bg-heritage-gold', 'text-heritage-dark');
+                btn.classList.add('text-stone-400', 'hover:text-white');
+            });
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.add('bg-heritage-gold', 'text-heritage-dark');
+                activeTab.classList.remove('text-stone-400', 'hover:text-white');
+            }
+
+            // تصفية الكروت
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.style.opacity = '1', 50);
+                } else {
+                    item.style.opacity = '0';
+                    setTimeout(() => item.style.display = 'none', 300);
+                }
+            });
+        }
+
+
+        // ----------------------------------------------------
+        // 3. مودال التفاصيل التفاعلية والتنبيهات المخصصة
+        // ----------------------------------------------------
+        function openDetailsModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-description').innerText = text;
+            document.getElementById('details-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showAlert(msg) {
+            const alertBox = document.getElementById('custom-alert');
+            document.getElementById('alert-message').innerText = msg;
+            alertBox.classList.remove('hidden');
+            setTimeout(() => {
+                alertBox.classList.add('hidden');
+            }, 3500);
+        }
+
+
+        // ----------------------------------------------------
+        // 4. منطق آلة الطنبور الافتراضية (Web Audio API)
+        // ----------------------------------------------------
+        let audioCtx = null;
+
+        function playTambourString(frequency, element) {
+            try {
+                // تفعيل AudioContext عند أول تفاعل حقيقي للمستخدم للامتثال لمتصفحات الجوال
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // إنشاء المصدر
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                // استخدام موجة مثلثية لإعطاء طابع وتر دافئ ناعم يحاكي الطنبور
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                // محاكاة نقر الوتر: ارتفاع حاد وتلاشي تدريجي ممتد
+                gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.8, audioCtx.currentTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+                
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 1.2);
+
+                // تأثير بصري حركي على الوتر
+                const line = element.querySelector('.bg-gradient-to-b');
+                line.classList.add('bg-heritage-gold', 'animate-pulse');
+                setTimeout(() => {
+                    line.classList.remove('bg-heritage-gold', 'animate-pulse');
+                }, 400);
+
+            } catch (err) {
+                console.error("خطأ في تشغيل صوت الويب:", err);
+            }
+        }
+
+        function testSound() {
+            playTambourString(392.00, document.querySelectorAll('.tambour-string')[2]);
+            showAlert("تم تنشيط صوت آلة الطنبور الافتراضية بنجاح!");
+        }
+
+
+        // ----------------------------------------------------
+        // 5. لعبة تحدي الأمثال السودانية
+        // ----------------------------------------------------
+        const quizData = [
+            {
+                question: "الخيل تجقلب، والشكر لـ ........",
+                options: ["الحمير", "الخيّال", "حماد", "أب قردة"],
+                answer: "حماد",
+                explanation: "يُضرب لمن يتعب ويبذل جهداً في عملٍ ما، وفي النهاية يذهب الثناء أو العائد لغيره دون عناء."
+            },
+            {
+                question: "البلولة الما بتفرتك الرأس، حلالها ........",
+                options: ["الشراب", "الموية", "القطع", "الصبر"],
+                answer: "القطع",
+                explanation: "يعني أن العقدة أو المشكلة التي يصعب فكّها بالطرق العادية لابد من اتخاذ قرار صارم وحاسم لحلها بالقطع المباشر."
+            },
+            {
+                question: "الأعور في بلد العميان ........",
+                options: ["قائد", "شيخ", "ملك", "بصير"],
+                answer: "ملك",
+                explanation: "المعنى أن صاحب الموهبة أو المعرفة البسيطة جداً ينال مكانة عظيمة بين مجتمع يفتقر لأبسط تلك المبادئ."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let userScore = 0;
+
+        function loadQuizQuestion() {
+            const data = quizData[currentQuizIndex];
+            document.getElementById('quiz-current-num').innerText = currentQuizIndex + 1;
+            document.getElementById('quiz-total-num').innerText = quizData.length;
+            document.getElementById('quiz-question-text').innerText = `"${data.question}"`;
+            
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+            
+            data.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = "quiz-opt-btn p-4 rounded-xl border border-stone-800 bg-stone-900/40 text-right hover:border-heritage-gold/50 hover:bg-stone-900 transition-all duration-300 font-semibold focus:outline-none";
+                button.innerHTML = `<span class="inline-block w-6 h-6 rounded-full border border-stone-700 ml-3 text-center text-xs leading-5 text-stone-500">◆</span> ${option}`;
+                button.onclick = () => selectQuizOption(button, option, data.answer);
+                optionsContainer.appendChild(button);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectQuizOption(selectedButton, option, correct) {
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            buttons.forEach(btn => btn.disabled = true); // تجميد الاختيار
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+
+            if (option === correct) {
+                selectedButton.classList.add('bg-green-900/40', 'border-green-500', 'text-green-300');
+                userScore += 10;
+                document.getElementById('quiz-score').innerText = `النقاط: ${userScore}`;
+                feedback.className = "mt-6 p-4 rounded-xl text-center font-bold bg-green-900/20 text-green-300 border border-green-800/30";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check ml-1"></i> إجابة صحيحة وممتازة! <br><span class="text-xs font-normal text-stone-300 mt-1 block">${quizData[currentQuizIndex].explanation}</span>`;
+            } else {
+                selectedButton.classList.add('bg-red-900/40', 'border-red-500', 'text-red-300');
+                feedback.className = "mt-6 p-4 rounded-xl text-center font-bold bg-red-900/20 text-red-300 border border-red-800/30";
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark ml-1"></i> إجابة غير دقيقة! الصحيح هو: "${correct}". <br><span class="text-xs font-normal text-stone-300 mt-1 block">${quizData[currentQuizIndex].explanation}</span>`;
+            }
+
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            if (currentQuizIndex < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                // انتهاء الاختبار التفاعلي
+                const quizBox = document.getElementById('quiz');
+                const content = quizBox.querySelector('.glass-panel');
+                content.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-trophy text-heritage-gold text-6xl mb-6 animate-bounce"></i>
+                        <h3 class="text-3xl font-bold font-serif text-heritage-gold mb-3">تهانينا البالغة!</h3>
+                        <p class="text-stone-300 mb-6">لقد أتممت تحدي الأمثال السودانية التراثية بنجاح وحصلت على:</p>
+                        <div class="text-4xl font-black text-heritage-sand bg-heritage-teal/20 inline-block px-8 py-4 rounded-2xl border border-heritage-teal/40 mb-8">
+                            ${userScore} من ${quizData.length * 10} نقطة
+                        </div>
+                        <div>
+                            <button onclick="resetQuiz()" class="px-6 py-3 bg-heritage-gold text-heritage-dark font-extrabold rounded-xl hover:bg-white transition-all duration-300 shadow-lg">
+                                أعد المحاولة من جديد
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            userScore = 0;
+            // إعادة بناء الهيكل الداخلي
+            const quizBox = document.getElementById('quiz');
+            quizBox.innerHTML = `
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <span class="text-heritage-gold font-bold tracking-widest text-sm uppercase">اختبر معلوماتك</span>
+                        <h2 class="text-3xl md:text-5xl font-black font-serif mt-2">تحدي الأمثال السودانية</h2>
+                        <p class="text-stone-400 mt-4">أكمل المثل الشعبي السوداني لاكتشاف روعة الحكمة والذكاء الشعبي.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-8 border border-heritage-gold/20 shadow-xl">
+                        <div class="flex justify-between items-center mb-8 pb-4 border-b border-stone-800">
+                            <span class="text-sm text-stone-400">المثال <span id="quiz-current-num" class="text-heritage-gold font-bold">1</span> من <span id="quiz-total-num" class="font-bold">3</span></span>
+                            <span class="text-sm font-bold text-heritage-teal bg-heritage-teal/10 px-3 py-1 rounded-full" id="quiz-score">النقاط: 0</span>
+                        </div>
+
+                        <div class="bg-stone-900/80 p-8 rounded-xl text-center mb-8 border border-stone-800">
+                            <p class="text-lg text-stone-400 font-light mb-4">أكمل المثل التالي:</p>
+                            <p id="quiz-question-text" class="text-2xl md:text-3xl font-bold font-serif text-heritage-sand">"الخيل تجقلب، والشكر لـ ........"</p>
+                        </div>
+
+                        <div id="quiz-options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                        <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-xl text-center font-bold"></div>
+
+                        <div class="flex justify-end mt-6">
+                            <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="hidden px-6 py-3 bg-heritage-gold text-heritage-dark font-extrabold rounded-xl hover:bg-white transition-all duration-300">
+                                المثل التالي <i class="fa-solid fa-chevron-left mr-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            loadQuizQuestion();
+        }
+
+        // بدء اللعبة تلقائياً على اللود
+        window.onload = function() {
+            loadQuizQuestion();
+        };
+
+
+        // ----------------------------------------------------
+        // 6. مرشد التراث السوداني الذكي (Gemini API Integration)
+        // ----------------------------------------------------
+        const apiKey = ""; // يتم تمرير المفتاح برمجياً عبر البيئة الحاضنة في وقت التشغيل
+        const systemPrompt = `أنت خبير تراث وثقافة سودانية وباحث تاريخي في منصة "إرث". تجيب عن جميع أسئلة الزوار المتعلقة بالسودان وتراثه، أزيائه (كالثوب والجلابية والجرتق)، مأكولاته، عمارته الأثرية، موسيقاه، وعاداته الشعبية.
+أجب باللغة العربية بأسلوب راقٍ، دافئ، جذاب وموثق تاريخياً، مع دمج مفردات ترحيب سودانية أصيلة (مثل: حبابك عشرة، يا هلا بيك، نورتنا، فوق العين والرأس).`;
+
+        async function sendChatMessage() {
+            const inputField = document.getElementById('chat-input');
+            const userText = inputField.value.trim();
+            if (!userText) return;
+
+            // إخفاء الزر والمؤشرات منعاً للضغط المزدوج
+            const sendBtn = document.getElementById('chat-send-btn');
+            sendBtn.disabled = true;
+
+            // عرض رسالة المستخدم
+            appendMessage(userText, 'user');
+            inputField.value = '';
+
+            // عرض رسالة مؤقتة "جاري التفكير..."
+            const typingIndicatorId = appendMessage('جاري استحضار ذاكرة التراث التاريخية...', 'system');
+
+            try {
+                const response = await callGeminiWithBackoff(userText);
+                removeMessage(typingIndicatorId);
+                appendMessage(response, 'bot');
+            } catch (err) {
+                removeMessage(typingIndicatorId);
+                appendMessage("أعتذر منك بشدة، واجهت عثرة في الاتصال بخبير التراث. الرجاء التحقق من جودة اتصالك وإعادة المحاولة في وقت لاحق.", 'bot');
+                console.error(err);
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // دالة نداء API مع آلية التراجع الأسّي (Exponential Backoff) لضمان موثوقية الاتصال
+        async function callGeminiWithBackoff(query) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            const maxRetries = 5;
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "لم أستطع صياغة إجابة مناسبة في الوقت الحالي.";
+                    }
+                } catch (e) {
+                    if (i === maxRetries - 1) throw e;
+                }
+                
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2; // مضاعفة وقت التراجع
+            }
+            throw new Error("فشلت جميع محاولات الإرسال.");
+        }
+
+        function appendMessage(text, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const msgId = 'msg-' + Date.now();
+            
+            const outerDiv = document.createElement('div');
+            outerDiv.id = msgId;
+            outerDiv.className = "flex items-start gap-3 " + (sender === 'user' ? "justify-end" : "");
+
+            let avatar = '';
+            let bubbleStyle = '';
+
+            if (sender === 'user') {
+                bubbleStyle = "bg-heritage-teal text-white p-4 rounded-2xl rounded-tl-none border border-heritage-teal/20";
+                avatar = `
+                    <div class="w-8 h-8 rounded-full bg-heritage-teal flex items-center justify-center text-white text-xs font-bold order-2 flex-shrink-0">
+                        ك
+                    </div>
+                `;
+            } else if (sender === 'system') {
+                bubbleStyle = "bg-stone-900 text-stone-500 italic p-4 rounded-2xl border border-stone-800 animate-pulse";
+                avatar = `
+                    <div class="w-8 h-8 rounded-full bg-stone-800 flex items-center justify-center text-stone-400 text-xs flex-shrink-0">
+                        <i class="fa-solid fa-spinner animate-spin"></i>
+                    </div>
+                `;
+            } else {
+                bubbleStyle = "bg-stone-900 text-heritage-sand p-4 rounded-2xl rounded-tr-none border border-stone-800";
+                avatar = `
+                    <div class="w-8 h-8 rounded-full bg-heritage-gold flex items-center justify-center text-heritage-dark text-xs flex-shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                `;
+            }
+
+            // تزيين وتشكيل النص ليدعم العناوين والفقرات البسيطة المسترجعة من الـ AI
+            const formattedText = text.replace(/\n/g, '<br>');
+
+            outerDiv.innerHTML = `
+                ${avatar}
+                <div class="${bubbleStyle} max-w-[80%] leading-relaxed">
+                    ${formattedText}
+                </div>
+            `;
+
+            chatMessages.appendChild(outerDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return msgId;
+        }
+
+        function removeMessage(id) {
+            const msg = document.getElementById(id);
+            if (msg) msg.remove();
+        }
+    </script>
+</body>
+</html>
+
+```
